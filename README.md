@@ -2,7 +2,7 @@
 
 The final merged version. It keeps v3's visual quality (type, motion, 3D) and v2's
 business clarity (plain service explanations and conversion sections), in a new
-light-first design. The reference site (zghighleveldevs.com) supplied business content
+light-first design. An earlier reference site supplied business content
 only.
 
 Next.js 16 · React 19 · TypeScript · Tailwind v4 · GSAP + ScrollTrigger + SplitText · Lenis · Motion · Three.js + React Three Fiber · OGL
