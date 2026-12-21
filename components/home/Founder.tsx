@@ -11,10 +11,10 @@ export default function Founder({ more = true }: { more?: boolean }) {
     <section className="sec t-light" id="founder" aria-labelledby="fd-h">
       <div className="wrap fd-grid">
         <div>
-          <div className="fd-photo">
+          <div className={`fd-photo${f.photo ? ' has-img' : ''}`}>
             {f.photo
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={f.photo} alt={`${f.name}, ${f.role}`} />
+              ? <img src={f.photo} alt={`${f.name}, ${f.role}`} width={960} height={1200} loading="lazy" decoding="async" />
               : <span className="ph"><Icon name="image" size={30} className="ic" />Founder photo<br />(reserved, add in lib/site.ts)</span>}
           </div>
           <div className="fd-name"><b>{f.name}</b><span>{f.role}</span></div>
@@ -23,7 +23,7 @@ export default function Founder({ more = true }: { more?: boolean }) {
           <p className="kicker">{founder.eyebrow}</p>
           <SplitReveal id="fd-h" className="h2" type="lines">{founder.titleA} We build the system behind them.</SplitReveal>
           <p className="lead" style={{ marginTop: 22 }}>{founder.intro}</p>
-          {f.bio ? <p className="body" style={{ marginTop: 18 }}>{f.bio}</p> : <p className="fd-bio-ph">Founder biography: reserved space for {f.name}’s own words.</p>}
+          {f.bio && <p className="body" style={{ marginTop: 18 }}>{f.bio}</p>}
           <ul className="fd-cards">
             {founder.cards.map((c) => (
               <li key={c.title}><Icon name={c.icon} size={22} className="ic" /><h3 className="h4">{c.title}</h3><p>{c.body}</p></li>
