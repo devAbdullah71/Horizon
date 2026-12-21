@@ -1,7 +1,7 @@
 /**
  * All site copy in one place.
  *
- * Source: condensed from the reference site (zghighleveldevs.com): services, skills,
+ * Source: condensed from an earlier reference site: services, skills,
  * the 5 moments, problems/fixes, process, engagement models and FAQs, rewritten in
  * Horizon's voice. Deliberately NOT carried over: the original founder's name, bio and
  * photos, client names, testimonials, logos, client counts, years of experience,
@@ -296,11 +296,19 @@ export const about = {
 };
 
 export const reviews = {
-  eyebrow: 'Client reviews',
-  titleA: 'Don’t take our word for it.',
-  titleB: 'Hear it from clients.',
-  body: 'Real client reviews will appear here: video, written and rated. Nothing is published without the client’s permission.',
+  eyebrow: 'Our promises',
+  titleA: 'What you can hold us to.',
+  titleB: '',
+  body: 'We’re a young studio, so instead of borrowed praise, here’s what every client gets in writing. Client reviews will be added here as projects are completed.',
 };
+/** Shown while reviewList is empty. Keep these in line with the FAQ and contact page. */
+export const promises: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'calendar', title: 'A free 30-minute call', body: 'We look at where your leads are slipping through and what to fix first. No obligation.' },
+  { icon: 'key', title: 'Fixed scope, fixed price', body: 'You see the plan and the price before anything is built. No surprise invoices.' },
+  { icon: 'clock', title: 'A reply within one working day', body: 'Every message to info@horizontechnovations.co.uk gets a real answer, fast.' },
+  { icon: 'shield', title: 'Tested before launch', body: 'Every workflow, form and reminder is run end to end before it goes live.' },
+  { icon: 'check', title: 'You own everything', body: 'Built in your own account. The domains, data and automations stay yours.' },
+];
 /** Add real, approved reviews here; they replace the placeholders. Leave rating out unless the client gave one. */
 export interface Review { quote: string; name: string; company?: string; role?: string; photo?: string; rating?: number; video?: string }
 export const reviewList: Review[] = [];
