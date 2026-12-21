@@ -305,7 +305,7 @@ export const reviews = {
 export const promises: { icon: IconName; title: string; body: string }[] = [
   { icon: 'calendar', title: 'A free 30-minute call', body: 'We look at where your leads are slipping through and what to fix first. No obligation.' },
   { icon: 'key', title: 'Fixed scope, fixed price', body: 'You see the plan and the price before anything is built. No surprise invoices.' },
-  { icon: 'clock', title: 'A reply within one working day', body: 'Every message to info@horizontechnovations.co.uk gets a real answer, fast.' },
+  { icon: 'clock', title: 'A reply within one working day', body: 'Every message and enquiry gets a real answer from us, fast.' },
   { icon: 'shield', title: 'Tested before launch', body: 'Every workflow, form and reminder is run end to end before it goes live.' },
   { icon: 'check', title: 'You own everything', body: 'Built in your own account. The domains, data and automations stay yours.' },
 ];
