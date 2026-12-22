@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bot">
-          <span>© {new Date().getFullYear()} Horizon. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Horizon Technovations. All rights reserved.</span>
           <span>Built inside GoHighLevel, owned by you.</span>
         </div>
       </div>
