@@ -40,6 +40,13 @@ const P: Record<string, string> = {
   image: 'M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9h.01',
   menu: 'M4 7h16M4 12h16M4 17h10',
   video: 'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  desktop: 'M3 5h18v11H3zM9 20h6M12 16v4',
+  mobile: 'M7 3h10v18H7zM11 18h2',
+  eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  chevron: 'M9 6l6 6-6 6',
+  chevronL: 'M15 6l-6 6 6 6',
 };
 
 export type IconName = keyof typeof P | (string & {});
