@@ -19,7 +19,7 @@ export const site = {
     role: 'Founder, Horizon Technovations',
     linkedin: 'https://www.linkedin.com/in/abdullah-imran-horizon/',
     /** Add the file to /public and set e.g. '/founder.jpg'. Null shows the placeholder frame. */
-    photo: '/founder.jpg' as string | null,
+    photo: null as string | null,
     /** Replace with the real biography. Null shows the placeholder block. */
     bio: null as string | null,
   },
