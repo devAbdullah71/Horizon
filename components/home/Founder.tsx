@@ -9,14 +9,14 @@ export default function Founder({ more = true }: { more?: boolean }) {
   const f = site.founder;
   return (
     <section className="sec t-light" id="founder" aria-labelledby="fd-h">
-      <div className="wrap fd-grid">
+      <div className={`wrap fd-grid${f.photo ? '' : ' no-photo'}`}>
         <div>
-          <div className={`fd-photo${f.photo ? ' has-img' : ''}`}>
-            {f.photo
-              // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={f.photo} alt={`${f.name}, ${f.role}`} width={960} height={1200} loading="lazy" decoding="async" />
-              : <span className="ph"><Icon name="image" size={30} className="ic" />Founder photo<br />(reserved, add in lib/site.ts)</span>}
-          </div>
+          {f.photo && (
+            <div className="fd-photo has-img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={f.photo} alt={`${f.name}, ${f.role}`} width={960} height={1200} loading="lazy" decoding="async" />
+            </div>
+          )}
           <div className="fd-name"><b>{f.name}</b><span>{f.role}</span></div>
         </div>
         <div>
