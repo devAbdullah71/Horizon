@@ -1,6 +1,6 @@
 import { Link } from '@/components/providers/PageTransition';
 import { Logo } from '@/components/ui/Logo';
-import { services } from '@/lib/content';
+import { landingHref, ofKind } from '@/lib/landings';
 import { bookHref, site } from '@/lib/site';
 
 export default function Footer() {
@@ -16,8 +16,15 @@ export default function Footer() {
           <div>
             <h3>Services</h3>
             <ul>
-              {services.slice(0, 5).map((s) => <li key={s.id}><Link href={`/services#${s.id}`}>{s.title}</Link></li>)}
+              {ofKind('service').map((l) => <li key={l.slug}><Link href={landingHref(l)}>{l.kicker}</Link></li>)}
               <li><Link href="/services">All services</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Industries</h3>
+            <ul>
+              {ofKind('industry').map((l) => <li key={l.slug}><Link href={landingHref(l)}>{l.kicker.replace(/^For /, '').replace(/^./, (c) => c.toUpperCase())}</Link></li>)}
+              <li><Link href="/industries">All industries</Link></li>
             </ul>
           </div>
           <div>
@@ -25,6 +32,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/#how">How it works</Link></li>
               <li><Link href="/work">Work</Link></li>
+              {ofKind('case').map((l) => <li key={l.slug}><Link href={landingHref(l)}>{l.client?.name.split(':')[0]} case study</Link></li>)}
               <li><Link href="/about">About</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
