@@ -12,15 +12,51 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'Horizon | Never lose another lead. GoHighLevel, AI follow-up & websites', template: '%s | Horizon' },
+  title: { default: 'Horizon Technovations | GoHighLevel CRM, AI Automation & Websites', template: '%s | Horizon Technovations' },
   description: site.description,
-  openGraph: { type: 'website', siteName: 'Horizon', title: 'Horizon | Never lose another lead.', description: site.description, url: site.url },
-  twitter: { card: 'summary_large_image', title: 'Horizon', description: site.description },
+  applicationName: site.legalName,
+  authors: [{ name: site.founder.name, url: site.founder.linkedin }],
+  creator: site.founder.name,
+  openGraph: { type: 'website', siteName: site.legalName, title: 'Horizon Technovations | Never lose another lead.', description: site.description, url: site.url, locale: 'en_GB' },
+  twitter: { card: 'summary_large_image', title: site.legalName, description: site.description },
   alternates: { canonical: '/' },
+  verification: { google: 'jcaEY9BqlCShjTmj6-oFfS2XvCYzmofkoqk2j_kJtdk' },
 };
 export const viewport: Viewport = { themeColor: '#FFFFFF', colorScheme: 'light' };
 
-const jsonLd = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Horizon', url: site.url, email: site.email, founder: { '@type': 'Person', name: site.founder.name }, description: site.description };
+/** Tells search engines who the business is and who founded it. */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site.url}/#organization`,
+      name: site.legalName,
+      alternateName: site.name,
+      url: site.url,
+      logo: `${site.url}/icon.svg`,
+      image: `${site.url}/founder.jpg`,
+      email: site.email,
+      description: site.description,
+      areaServed: ['GB', 'US'],
+      knowsAbout: ['GoHighLevel', 'CRM implementation', 'Marketing automation', 'AI receptionist', 'n8n automation', 'Website development', 'Sales funnels', 'Lead follow-up'],
+      founder: { '@id': `${site.url}/#founder` },
+      sameAs: [site.founder.linkedin],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#founder`,
+      name: site.founder.name,
+      jobTitle: 'Founder',
+      image: `${site.url}/founder.jpg`,
+      url: `${site.url}/about`,
+      email: site.email,
+      worksFor: { '@id': `${site.url}/#organization` },
+      sameAs: [site.founder.linkedin],
+    },
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.legalName, alternateName: site.name, url: site.url, publisher: { '@id': `${site.url}/#organization` } },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
