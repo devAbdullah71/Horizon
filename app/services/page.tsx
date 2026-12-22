@@ -5,6 +5,13 @@ import Ways from '@/components/home/Ways';
 import { Link } from '@/components/providers/PageTransition';
 import Icon from '@/components/ui/Icon';
 import { plain, serviceGroups, services } from '@/lib/content';
+import { landingHref, ofKind } from '@/lib/landings';
+
+/** Detailed pages for some services. */
+const DEEP: Record<string, { href: string; label: string }[]> = {
+  'gohighlevel-systems': [{ href: '/services/gohighlevel-crm', label: 'GoHighLevel CRM in detail' }, { href: '/services/missed-call-text-back', label: 'Missed-call text-back' }],
+  'ai-automation': [{ href: '/services/ai-receptionist', label: 'AI receptionist in detail' }, { href: '/services/n8n-automation', label: 'Custom n8n automation' }],
+};
 
 
 export const metadata: Metadata = {
@@ -53,6 +60,7 @@ export default function ServicesPage() {
                     <p style={{ marginTop: 22 }}>
                       <Link href={`/contact?service=${encodeURIComponent(s.title)}`} className="tlink">Ask about {s.title}<Icon name="arrow" size={17} className="ic" /></Link>
                     </p>
+                    {DEEP[id] && <p className="sp-deep">{DEEP[id].map((d) => <Link key={d.href} href={d.href} className="tlink">{d.label}<Icon name="arrow" size={15} className="ic" /></Link>)}</p>}
                   </div>
                   <div className="sp-right">
                     <h4 className="h4">What’s included</h4>
@@ -65,6 +73,12 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
+      <section className="lp-related t-light" aria-label="Guides by industry">
+        <div className="wrap">
+          <p className="kicker">By industry</p>
+          <ul>{ofKind('industry').map((l) => <li key={l.slug}><Link href={landingHref(l)}><span>Industry</span>{l.kicker.replace(/^For /, '').replace(/^./, (c) => c.toUpperCase())}<Icon name="arrow" size={17} className="ic" /></Link></li>)}</ul>
+        </div>
+      </section>
       <Ways />
       <Process />
       <FinalCta title="Not sure which you need?" body="Most businesses need two or three of these working together. On a free 30-minute call we’ll work out which, in what order, and what it would cost." />
