@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useMemo, useState } from 'react';
 import Icon from '@/components/ui/Icon';
+import { Link } from '@/components/providers/PageTransition';
+import { caseForProject } from '@/lib/landings';
 import { projects, TAGS, type Project, type Tag } from '@/lib/portfolio';
 import Lightbox, { slidesFor, type Slide } from './Lightbox';
 import LivePreview from './LivePreview';
@@ -97,6 +99,7 @@ function Featured({ p, i, open }: { p: Project; i: number; open: (slides: Slide[
         <div className="pf-btns">
           <a className="btn btn-sm" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site<Icon name="external" size={16} className="ic" /></a>
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => open(slides, 0)}>See all proof<Icon name="expand" size={16} className="ic" /></button>
+          {caseForProject[p.id] && <Link href={`/work/${caseForProject[p.id]}`} className="btn btn-sm btn-ghost">Read the case study<Icon name="arrow" size={16} className="ic" /></Link>}
         </div>
       </div>
 
