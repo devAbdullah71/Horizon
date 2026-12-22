@@ -40,7 +40,7 @@ export default function Nav() {
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
         <div className="wrap nav-in">
-          <Link href="/" aria-label="Horizon home"><Logo /></Link>
+          <Link href="/" aria-label="Horizon Technovations home"><Logo /></Link>
           <nav aria-label="Main">
             <ul className="nav-links">
               {site.nav.map((n) => (
