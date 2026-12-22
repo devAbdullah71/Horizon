@@ -6,7 +6,7 @@ import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
 import { about } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'About', description: 'Horizon builds GoHighLevel systems that respond to, capture, follow up, book and win back leads, so follow-up never depends on memory.', alternates: { canonical: '/about' } };
+export const metadata: Metadata = { title: 'About', description: 'Founded by Abdullah Imran, Horizon Technovations builds GoHighLevel systems that respond to, capture, follow up, book and win back leads, so follow-up never depends on memory.', alternates: { canonical: '/about' } };
 
 export default function AboutPage() {
   return (
