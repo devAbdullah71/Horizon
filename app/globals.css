@@ -471,6 +471,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .fd-cards .ic { color: var(--electric); margin-bottom: 10px; }
 .fd-cards p { margin: 6px 0 0; color: var(--fg-2); font-size: 15px; }
 @media (max-width: 860px) { .fd-grid { grid-template-columns: 1fr; } .fd-photo { max-width: 420px; } }
+.fd-grid.no-photo { grid-template-columns: minmax(0, 1fr); max-width: 880px; gap: 0; }
+.fd-grid.no-photo .fd-name { margin: 0 0 22px; justify-content: flex-start; flex-wrap: wrap; gap: 4px 14px; }
 @media (max-width: 520px) { .fd-cards { grid-template-columns: 1fr; } .fd-cards li:nth-child(even) { padding-left: 0; border-left: 0; } }
 
 /* ---------- REVIEWS (honest empty state) ---------- */
